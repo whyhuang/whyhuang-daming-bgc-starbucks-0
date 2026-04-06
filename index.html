@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BGC 金店面戰略報告 — Daming × Chagee競品分析</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0B0F0A; --surface:#121712; --card:#161D15; --card2:#1A221A;
+    --border:rgba(255,255,255,0.07); --border2:rgba(255,255,255,0.13);
+    --green:#4ADE80; --green-dim:#2D7A4A; --green-pale:rgba(74,222,128,0.08);
+    --amber:#F59E0B; --purple:#A78BFA; --coral:#F87171; --blue:#60A5FA; --teal:#2DD4BF;
+    --text:#E8F0E8; --text2:#8FA88F; --text3:#4D5E4D;
+    --reserve:#4ADE80; --traffic:#A78BFA; --mall:#F59E0B; --office:#60A5FA;
+    --font-d:'DM Serif Display',Georgia,serif; --font-m:'DM Mono',monospace; --font-b:'Noto Sans TC',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--font-b);font-weight:300;overflow-x:hidden;}
+  body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.5;}
+  .wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 24px;}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:100;background:rgba(11,15,10,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:10px 0;}
+  .nav-inner{display:flex;gap:4px;align-items:center;max-width:1100px;margin:0 auto;padding:0 24px;flex-wrap:wrap;}
+  .nav-btn{font-family:var(--font-m);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:4px;border:1px solid var(--border);background:transparent;color:var(--text3);cursor:pointer;transition:all .15s;}
+  .nav-btn:hover,.nav-btn.active{color:var(--green);border-color:var(--green);}
+  .nav-logo{font-family:var(--font-d);font-size:16px;color:var(--text2);margin-right:12px;}
+  .nav-logo em{font-style:italic;color:var(--green);}
+
+  /* HEADER */
+  header{border-bottom:1px solid var(--border);padding:56px 0 48px;position:relative;overflow:hidden;}
+  header::after{content:'';position:absolute;top:-40%;right:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(74,222,128,0.06) 0%,transparent 70%);pointer-events:none;}
+  .eyebrow{font-family:var(--font-m);font-size:11px;letter-spacing:.2em;color:var(--green);text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+  .eyebrow::before{content:'';display:inline-block;width:28px;height:1px;background:var(--green);}
+  h1{font-family:var(--font-d);font-size:clamp(32px,5vw,60px);font-weight:400;line-height:1.08;letter-spacing:-.02em;margin-bottom:8px;}
+  h1 em{font-style:italic;color:var(--green);}
+  .header-sub{font-size:15px;color:var(--text2);margin-top:16px;max-width:560px;line-height:1.7;}
+  .header-meta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;}
+  .chip{font-family:var(--font-m);font-size:11px;color:var(--text3);border:1px solid var(--border);border-radius:4px;padding:5px 10px;letter-spacing:.06em;}
+  .chip span{color:var(--text2);}
+
+  /* STATS */
+  .stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;padding:32px 0;border-bottom:1px solid var(--border);}
+  .stat-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px 20px;position:relative;overflow:hidden;}
+  .stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+  .stat-g::before{background:var(--green);}  .stat-p::before{background:var(--purple);}
+  .stat-a::before{background:var(--amber);}  .stat-b::before{background:var(--blue);}
+  .stat-t::before{background:var(--teal);}   .stat-r::before{background:var(--coral);}
+  .stat-val{font-family:var(--font-d);font-size:34px;line-height:1;margin-bottom:4px;}
+  .stat-g .stat-val{color:var(--green);} .stat-p .stat-val{color:var(--purple);}
+  .stat-a .stat-val{color:var(--amber);} .stat-b .stat-val{color:var(--blue);}
+  .stat-t .stat-val{color:var(--teal);}  .stat-r .stat-val{color:var(--coral);}
+  .stat-label{font-size:11px;color:var(--text3);}
+
+  /* SECTION */
+  .sec{padding:40px 0;}
+  .sec-title{font-family:var(--font-m);font-size:11px;letter-spacing:.18em;color:var(--text3);text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:12px;}
+  .sec-title::after{content:'';flex:1;height:1px;background:var(--border);}
+  .sec-title .sec-icon{font-size:14px;}
+
+  /* CONTROLS */
+  .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center;}
+  .filter-btn{font-family:var(--font-m);font-size:11px;letter-spacing:.06em;padding:6px 14px;border-radius:4px;cursor:pointer;border:1px solid var(--border2);background:transparent;color:var(--text2);transition:all .15s;white-space:nowrap;}
+  .filter-btn:hover{border-color:var(--green);color:var(--green);}
+  .filter-btn.fa{background:var(--green);color:#0B0F0A;border-color:var(--green);}
+  .filter-btn.fr{background:var(--reserve);color:#0B0F0A;border-color:var(--reserve);}
+  .filter-btn.ft{background:var(--traffic);color:#0B0F0A;border-color:var(--traffic);}
+  .filter-btn.fm{background:var(--mall);color:#0B0F0A;border-color:var(--mall);}
+  .filter-btn.fo{background:var(--office);color:#0B0F0A;border-color:var(--office);}
+  .sort-group{margin-left:auto;display:flex;gap:6px;align-items:center;}
+  .sort-lbl{font-family:var(--font-m);font-size:10px;color:var(--text3);}
+  .sort-btn{font-family:var(--font-m);font-size:10px;padding:5px 10px;border-radius:4px;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text3);transition:all .15s;}
+  .sort-btn:hover{color:var(--text);border-color:var(--border2);}
+  .sort-btn.active{background:var(--card2);color:var(--text);border-color:var(--border2);}
+
+  /* TABLE */
+  .table-wrap{overflow-x:auto;}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  thead tr{border-bottom:1px solid var(--border2);}
+  thead th{font-family:var(--font-m);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);font-weight:400;padding:10px 12px;text-align:left;white-space:nowrap;cursor:pointer;user-select:none;}
+  thead th:hover{color:var(--text2);}
+  thead th.sorted{color:var(--green);}
+  tbody tr{border-bottom:1px solid var(--border);transition:background .1s;cursor:pointer;}
+  tbody tr:hover{background:var(--green-pale);}
+  tbody tr.expanded{background:var(--card2);}
+  td{padding:11px 12px;vertical-align:middle;color:var(--text2);}
+  td:first-child{color:var(--text);}
+  .cat-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:middle;}
+  .cat-lbl{font-family:var(--font-m);font-size:10px;padding:2px 7px;border-radius:3px;white-space:nowrap;}
+  .sc{text-align:center;}
+  .sp{display:inline-flex;align-items:center;justify-content:center;width:28px;height:22px;border-radius:4px;font-family:var(--font-m);font-size:12px;font-weight:500;}
+  .sp5{background:rgba(74,222,128,.15);color:#4ADE80;}
+  .sp4{background:rgba(74,222,128,.08);color:#34D399;}
+  .sp3{background:rgba(167,139,250,.1);color:#A78BFA;}
+  .sp2{background:rgba(255,255,255,.04);color:#4D5E4D;}
+  .sp1{background:rgba(241,113,113,.08);color:#F87171;}
+  .hb{display:flex;align-items:center;gap:8px;min-width:140px;}
+  .hbg{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.06);position:relative;}
+  .hbf{height:4px;border-radius:2px;position:absolute;top:0;left:0;}
+  .hn{font-family:var(--font-m);font-size:12px;min-width:36px;text-align:right;white-space:nowrap;}
+  .tb{font-family:var(--font-m);font-size:11px;color:var(--text3);white-space:nowrap;}
+  .tb24{color:var(--green);}  .tbx{color:var(--coral);}
+  .ts-big{font-family:var(--font-d);font-size:20px;text-align:center;}
+
+  /* EXPAND */
+  .xrow td{padding:0;}
+  .xi{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--border);overflow:hidden;max-height:0;transition:max-height .3s ease;}
+  .xi.open{max-height:500px;}
+  .xs{padding:16px 20px;border-right:1px solid var(--border);}
+  .xs:last-child{border-right:none;}
+  .xh{font-family:var(--font-m);font-size:10px;letter-spacing:.12em;color:var(--text3);text-transform:uppercase;margin-bottom:10px;}
+  .xt{font-size:12px;color:var(--text2);line-height:1.7;}
+  .xn{font-family:var(--font-m);font-size:10px;color:var(--text3);margin-top:8px;line-height:1.5;}
+  .sbrw{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+  .sbl{font-size:11px;color:var(--text3);width:64px;flex-shrink:0;}
+  .sbb{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.06);}
+  .sbf{height:4px;border-radius:2px;}
+  .sbv{font-family:var(--font-m);font-size:10px;color:var(--text3);min-width:20px;text-align:right;}
+  .tt{width:100%;font-size:12px;}
+  .tt td{padding:3px 0;color:var(--text2);}
+  .tt td:first-child{color:var(--text3);font-size:11px;font-family:var(--font-m);width:80px;}
+  .tt td.g{color:var(--green);}  .tt td.r{color:var(--coral);}
+
+  /* CARDS GRID */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:4px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:22px 24px;position:relative;overflow:hidden;}
+  .card::after{content:attr(data-n);position:absolute;right:14px;bottom:6px;font-family:var(--font-d);font-size:72px;color:rgba(255,255,255,.025);line-height:1;pointer-events:none;}
+  .card-eye{font-family:var(--font-m);font-size:10px;letter-spacing:.14em;color:var(--text3);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+  .card-eye::before{content:'';display:inline-block;width:16px;height:1px;}
+  .ceg::before{background:var(--green);}  .cep::before{background:var(--purple);}
+  .cea::before{background:var(--amber);}  .ceb::before{background:var(--blue);}
+  .cet::before{background:var(--teal);}   .cer::before{background:var(--coral);}
+  .card-title{font-family:var(--font-d);font-size:19px;color:var(--text);margin-bottom:8px;line-height:1.25;}
+  .card-body{font-size:13px;color:var(--text2);line-height:1.75;}
+
+  /* RENT TABLE */
+  .rent-table{width:100%;border-collapse:collapse;font-size:13px;}
+  .rent-table th{font-family:var(--font-m);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);font-weight:400;padding:8px 12px;text-align:left;border-bottom:1px solid var(--border2);}
+  .rent-table td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text2);}
+  .rent-table td:first-child{color:var(--text);}
+  .rent-table tr:last-child td{border-bottom:none;}
+  .psm-bar{display:flex;align-items:center;gap:8px;}
+  .psm-bg{flex:1;height:5px;border-radius:2px;background:rgba(255,255,255,.06);}
+  .psm-fill{height:5px;border-radius:2px;}
+  .zone-badge{font-family:var(--font-m);font-size:10px;padding:2px 8px;border-radius:3px;}
+
+  /* PIPELINE */
+  .pipe-item{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);align-items:flex-start;}
+  .pipe-item:last-child{border-bottom:none;}
+  .pipe-year{font-family:var(--font-d);font-size:22px;min-width:56px;line-height:1;}
+  .pipe-dot{width:10px;height:10px;border-radius:50%;margin-top:5px;flex-shrink:0;}
+  .pipe-body{flex:1;}
+  .pipe-name{font-size:14px;color:var(--text);margin-bottom:3px;}
+  .pipe-desc{font-size:12px;color:var(--text2);line-height:1.6;}
+  .pipe-tags{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;}
+  .pipe-tag{font-family:var(--font-m);font-size:10px;padding:2px 7px;border-radius:3px;background:var(--card2);color:var(--text3);}
+
+  /* CHAGEE */
+  .chagee-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .comp-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px;}
+  .comp-name{font-family:var(--font-d);font-size:17px;margin-bottom:4px;}
+  .comp-sub{font-size:11px;color:var(--text3);font-family:var(--font-m);margin-bottom:12px;}
+  .comp-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);}
+  .comp-row:last-child{border-bottom:none;}
+  .comp-k{font-size:12px;color:var(--text3);}
+  .comp-v{font-size:12px;color:var(--text);text-align:right;max-width:60%;}
+  .vs-bar{display:flex;align-items:center;gap:12px;margin:20px 0;font-size:13px;}
+  .vs-left{flex:1;text-align:right;color:var(--text2);}
+  .vs-right{flex:1;color:var(--text2);}
+  .vs-mid{font-family:var(--font-m);font-size:11px;color:var(--text3);white-space:nowrap;}
+  .adv-card{background:var(--card);border-radius:8px;padding:16px 18px;border-left:3px solid;}
+  .adv-title{font-size:13px;font-weight:500;margin-bottom:6px;}
+  .adv-body{font-size:12px;color:var(--text2);line-height:1.65;}
+
+  /* RECOMMEND */
+  .rec-zone{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:22px 24px;margin-bottom:12px;display:flex;gap:20px;align-items:flex-start;}
+  .rec-rank{font-family:var(--font-d);font-size:40px;line-height:1;min-width:48px;}
+  .rec-body{flex:1;}
+  .rec-name{font-size:15px;color:var(--text);font-weight:500;margin-bottom:4px;}
+  .rec-why{font-size:13px;color:var(--text2);line-height:1.65;margin-bottom:8px;}
+  .rec-tags{display:flex;gap:6px;flex-wrap:wrap;}
+  .rec-tag{font-family:var(--font-m);font-size:10px;padding:2px 8px;border-radius:3px;}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--border);padding:28px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:40px;}
+  .foot-brand{font-family:var(--font-d);font-size:18px;color:var(--text3);}
+  .foot-brand em{font-style:italic;color:var(--green);}
+  .foot-note{font-family:var(--font-m);font-size:10px;color:var(--text3);text-align:right;line-height:1.6;}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+  .fu{animation:fadeUp .5s ease both;}
+  .fu1{animation-delay:.05s;} .fu2{animation-delay:.1s;} .fu3{animation-delay:.18s;}
+
+  @media(max-width:768px){
+    .xi{grid-template-columns:1fr;} .xs{border-right:none;border-bottom:1px solid var(--border);}
+    .sort-group{margin-left:0;} h1{font-size:30px;}
+    .stats-row{grid-template-columns:repeat(2,1fr);}
+    td.hd,.th.hd{display:none;}
+    .chagee-grid{grid-template-columns:1fr;}
+    .rec-zone{flex-direction:column;gap:10px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Daming <em>BGC</em></div>
+    <button class="nav-btn active" onclick="scrollTo('#overview')">總覽</button>
+    <button class="nav-btn" onclick="scrollTo('#stores')">門市評分</button>
+    <button class="nav-btn" onclick="scrollTo('#rent')">租金行情</button>
+    <button class="nav-btn" onclick="scrollTo('#demo')">人口消費力</button>
+    <button class="nav-btn" onclick="scrollTo('#pipeline')">未來開發</button>
+    <button class="nav-btn" onclick="scrollTo('#chagee')">Chagee競品</button>
+    <button class="nav-btn" onclick="scrollTo('#brand-count')">品牌對比</button>
+    <button class="nav-btn" onclick="scrollTo('#recommend')">選址建議</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- HEADER -->
+<header id="overview">
+  <div class="eyebrow">Daming 金店面 × BGC 選址分析 2026</div>
+  <h1>BGC 星巴克<br><em>戰略地圖</em></h1>
+  <p class="header-sub">以25個星巴克據點為流量錨點，結合租金行情、人口消費力與Chagee競品佈局，精準定位Daming在Bonifacio Global City的最佳選址機會。</p>
+  <div class="header-meta">
+    <div class="chip">分析據點 <span>25家</span></div>
+    <div class="chip">覆蓋面積 <span>~240 ha</span></div>
+    <div class="chip">白天人口 <span>~50萬人/日</span></div>
+    <div class="chip">競品定位 <span>Chagee競品飲料茶</span></div>
+    <div class="chip">資料截至 <span>Q1 2026</span></div>
+  </div>
+</header>
+
+<!-- STATS -->
+<div class="stats-row fu fu1">
+  <div class="stat-card stat-g"><div class="stat-val">₱3,000</div><div class="stat-label">High Street 核心零售 PSM/月</div></div>
+  <div class="stat-card stat-p"><div class="stat-val">₱1,500–₱3,800</div><div class="stat-label">BGC 零售 PSM 完整區間</div></div>
+  <div class="stat-card stat-a"><div class="stat-val">130萬</div><div class="stat-label">Taguig市人口（2024普查）</div></div>
+  <div class="stat-card stat-b"><div class="stat-val">6,700+</div><div class="stat-label">Chagee全球門市數</div></div>
+  <div class="stat-card stat-t"><div class="stat-val">11倍</div><div class="stat-label">Chagee菲律賓會員YoY成長</div></div>
+  <div class="stat-card stat-r"><div class="stat-val">2029</div><div class="stat-label">Metro Manila地鐵通車年份</div></div>
+</div>
+
+<!-- ═══ STORE TABLE ═══ -->
+<div class="sec" id="stores">
+  <div class="sec-title"><span class="sec-icon">📊</span>完整門市評分表</div>
+  <div class="controls fu fu2">
+    <button class="filter-btn fa" onclick="filterCat('all',this)">全部 (25)</button>
+    <button class="filter-btn" onclick="filterCat('reserve',this)">🌟 典藏 (4)</button>
+    <button class="filter-btn" onclick="filterCat('traffic',this)">🚗 樞紐 (6)</button>
+    <button class="filter-btn" onclick="filterCat('mall',this)">🛍️ 商場 (7)</button>
+    <button class="filter-btn" onclick="filterCat('office',this)">🏢 商辦 (8)</button>
+    <div class="sort-group">
+      <span class="sort-lbl">排序：</span>
+      <button class="sort-btn" id="s-total" onclick="sortTable('total')">★ 總評</button>
+      <button class="sort-btn" id="s-hrs" onclick="sortTable('hrs')">⏱ 時數</button>
+      <button class="sort-btn" id="s-foot" onclick="sortTable('foot')">👣 人流</button>
+      <button class="sort-btn" id="s-growth" onclick="sortTable('growth')">🚀 潛力</button>
+    </div>
+  </div>
+  <div class="table-wrap fu fu3">
+    <table id="main-table">
+      <thead><tr>
+        <th style="min-width:210px">門市名稱</th>
+        <th class="hd">類別</th>
+        <th>平日時間</th>
+        <th>週末時間</th>
+        <th style="min-width:150px">每日時數（加權）</th>
+        <th class="sc" title="人流熱度">👣</th>
+        <th class="sc hd" title="商辦聚集">🏢</th>
+        <th class="sc" title="成長潛力">🚀</th>
+        <th class="sc" title="時數優勢">⏱</th>
+        <th class="sc">總分</th>
+      </tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ RENT ═══ -->
+<div class="sec" id="rent">
+  <div class="sec-title"><span class="sec-icon">💰</span>BGC 零售租金行情（2025–2026）</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+    <div class="card">
+      <div class="card-eye ceg">租金區間概覽</div>
+      <div class="card-title">₱1,500 – ₱3,800<br>PSM / 月</div>
+      <div class="card-body">BGC 零售空間租金區間大，依位置與建物等級差異顯著。頂級步行街角落店面可達每月每平方米₱3,800以上；相對邊緣的商辦底商約₱1,500起。</div>
+    </div>
+    <div class="card">
+      <div class="card-eye cea">成本估算（80–150 sqm 標準店）</div>
+      <div class="card-title">₱120k – ₱570k<br>每月基本租金</div>
+      <div class="card-body">以80–150平方米標準茶飲店型估算：High Street核心 ₱240k–₱570k/月；Uptown / SM Aura商場內 ₱160k–₱375k/月；商辦底商 ₱120k–₱300k/月。另需加12% VAT及管理費（約₱165–₱250/sqm）。</div>
+    </div>
+  </div>
+  <table class="rent-table">
+    <thead><tr>
+      <th>區域</th><th>位置類型</th><th>每平方米月租（₱）</th><th>80–150sqm 月租估算</th><th>客流特性</th><th>Daming 適配度</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="zone-badge" style="background:rgba(74,222,128,.1);color:var(--green)">High Street 核心</span></td>
+        <td>步行街戶外店面</td>
+        <td>
+          <div class="psm-bar">
+            <div class="psm-bg"><div class="psm-fill" style="width:100%;background:var(--green)"></div></div>
+            <span style="color:var(--green);font-family:var(--font-m);font-size:12px">3,000–3,800</span>
+          </div>
+        </td>
+        <td style="color:var(--text);font-family:var(--font-m)">₱240k–₱570k</td>
+        <td>7日人流，週末爆發</td>
+        <td><span class="sp sp5">★★★★★</span></td>
+      </tr>
+      <tr>
+        <td><span class="zone-badge" style="background:rgba(245,158,11,.1);color:var(--amber)">Uptown / SM Aura</span></td>
+        <td>商場內店面</td>
+        <td>
+          <div class="psm-bar">
+            <div class="psm-bg"><div class="psm-fill" style="width:72%;background:var(--amber)"></div></div>
+            <span style="color:var(--amber);font-family:var(--font-m);font-size:12px">2,000–2,500</span>
+          </div>
+        </td>
+        <td style="color:var(--text);font-family:var(--font-m)">₱160k–₱375k</td>
+        <td>商場時間內穩定</td>
+        <td><span class="sp sp4">★★★★</span></td>
+      </tr>
+      <tr>
+        <td><span class="zone-badge" style="background:rgba(96,165,250,.1);color:var(--blue)">Shangri-La / Forbes Town</span></td>
+        <td>高端商圈獨立店</td>
+        <td>
+          <div class="psm-bar">
+            <div class="psm-bg"><div class="psm-fill" style="width:84%;background:var(--blue)"></div></div>
+            <span style="color:var(--blue);font-family:var(--font-m);font-size:12px">2,500–3,200</span>
+          </div>
+        </td>
+        <td style="color:var(--text);font-family:var(--font-m)">₱200k–₱480k</td>
+        <td>高淨值，低流量</td>
+        <td><span class="sp sp3">★★★</span></td>
+      </tr>
+      <tr>
+        <td><span class="zone-badge" style="background:rgba(167,139,250,.1);color:var(--purple)">32nd St / Drive-Thru旁</span></td>
+        <td>獨立街邊店</td>
+        <td>
+          <div class="psm-bar">
+            <div class="psm-bg"><div class="psm-fill" style="width:79%;background:var(--purple)"></div></div>
+            <span style="color:var(--purple);font-family:var(--font-m);font-size:12px">2,200–3,000</span>
+          </div>
+        </td>
+        <td style="color:var(--text);font-family:var(--font-m)">₱176k–₱450k</td>
+        <td>車流+步行混合</td>
+        <td><span class="sp sp4">★★★★</span></td>
+      </tr>
+      <tr>
+        <td><span class="zone-badge" style="background:rgba(45,212,191,.1);color:var(--teal)">商辦大樓底商</span></td>
+        <td>辦公樓GF零售</td>
+        <td>
+          <div class="psm-bar">
+            <div class="psm-bg"><div class="psm-fill" style="width:47%;background:var(--teal)"></div></div>
+            <span style="color:var(--teal);font-family:var(--font-m);font-size:12px">1,500–2,000</span>
+          </div>
+        </td>
+        <td style="color:var(--text);font-family:var(--font-m)">₱120k–₱300k</td>
+        <td>平日強、週末歸零</td>
+        <td><span class="sp sp2">★★</span></td>
+      </tr>
+      <tr>
+        <td><span class="zone-badge" style="background:rgba(74,222,128,.06);color:var(--text3)">Park Triangle / 新開發區</span></td>
+        <td>新商場/混合開發</td>
+        <td>
+          <div class="psm-bar">
+            <div class="psm-bg"><div class="psm-fill" style="width:55%;background:var(--green-dim)"></div></div>
+            <span style="color:var(--text2);font-family:var(--font-m);font-size:12px">1,500–2,200</span>
+          </div>
+        </td>
+        <td style="color:var(--text);font-family:var(--font-m)">₱120k–₱330k</td>
+        <td>目前低、未來高</td>
+        <td><span class="sp sp4">★★★★</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <div style="margin-top:12px;font-family:var(--font-m);font-size:10px;color:var(--text3)">
+    資料來源：Lamudi.com.ph、KMC Savills Q1 2025、Colliers Philippines 2024。所有數字為市場參考值，實際議價結果因地段、樓層、面積及租期而異。另需加計12% VAT及CUSA管理費（約₱165–₱250/sqm）。
+  </div>
+</div>
+
+<!-- ═══ DEMOGRAPHICS ═══ -->
+<div class="sec" id="demo">
+  <div class="sec-title"><span class="sec-icon">📈</span>BGC 人口與消費力</div>
+  <div class="cards">
+    <div class="card" data-n="01">
+      <div class="card-eye ceg">城市規模</div>
+      <div class="card-title">Taguig 130萬人<br>菲律賓第五大城</div>
+      <div class="card-body">根據2024年人口普查，Taguig市人口達130.8萬，較2020年的88.6萬大幅成長。BGC所在的Fort Bonifacio barangay白天湧入大量通勤工作人口，估計日間使用人口超過50萬。</div>
+    </div>
+    <div class="card" data-n="02">
+      <div class="card-eye cet">企業密度</div>
+      <div class="card-title">100+ 跨國企業<br>含Google、JPMorgan、Wells Fargo</div>
+      <div class="card-body">Megaworld旗下Uptown Bonifacio已吸引超過100家跨國企業進駐，包含JPMorgan Chase（持續擴編）、Tesla、Google Philippines。IT-BPM（外包）及金融業是兩大主力產業，貢獻大量高薪白領人口。</div>
+    </div>
+    <div class="card" data-n="03">
+      <div class="card-eye cea">消費力等級</div>
+      <div class="card-title">菲律賓最高客單價<br>ABC+ 社經階層集中地</div>
+      <div class="card-body">BGC是菲律賓公認消費力最強的商業區，超越Makati CBD。高端零售（Mitsukoshi、Shangri-La商場）、精品餐廳與精品咖啡廳密集，目標客群每杯飲料₱150–₱280是常態，比其他商圈高出30–50%。</div>
+    </div>
+    <div class="card" data-n="04">
+      <div class="card-eye ceb">年齡結構</div>
+      <div class="card-title">61% Chagee會員<br>30歲以下年輕族群</div>
+      <div class="card-body">Chagee菲律賓會員中61%為30歲以下，與BGC工作人口的年齡結構高度吻合。BGC的BPO、科技與金融業大量吸納20–35歲年輕專業人士，是高質感飲料茶的核心消費族群。</div>
+    </div>
+    <div class="card" data-n="05">
+      <div class="card-eye ceg">市場成長性</div>
+      <div class="card-title">菲律賓奶茶市場<br>CAGR 7.72%（2025–2033）</div>
+      <div class="card-body">根據IMARC Group研究，菲律賓奶茶市場預計從2025年成長至2033年USD 26.51M，複合年增長率7.72%。菲律賓已是東南亞第二大奶茶市場。都市化、年輕人口與可支配所得提升是三大驅動力。</div>
+    </div>
+    <div class="card" data-n="06">
+      <div class="card-eye cer">外籍人口</div>
+      <div class="card-title">國際學校 × 5所<br>外籍駐菲人員首選地</div>
+      <div class="card-body">BGC擁有British School Manila、International School Manila、Manila Japanese School等5所頂級國際學校，吸引大量外籍家庭定居。外籍人口對精品茶飲的接受度高，且已在亞洲其他市場（馬來西亞、新加坡、香港）有Chagee消費經驗。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PIPELINE ═══ -->
+<div class="sec" id="pipeline">
+  <div class="sec-title"><span class="sec-icon">🏗️</span>BGC 未來開發計畫（人流增量預測）</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+    <div>
+      <div style="font-family:var(--font-m);font-size:10px;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px">已確認項目</div>
+      <div class="pipe-item">
+        <div class="pipe-year" style="color:var(--green)">2025</div>
+        <div class="pipe-dot" style="background:var(--green)"></div>
+        <div class="pipe-body">
+          <div class="pipe-name">Uptown Arts Residence 完工</div>
+          <div class="pipe-desc">Megaworld旗下Uptown Bonifacio最新高端住宅塔樓，智能家居設備，RFID門禁。增加Uptown北側住宅人口密度，強化Uptown Parade周邊深夜消費力。</div>
+          <div class="pipe-tags"><span class="pipe-tag">住宅</span><span class="pipe-tag">Uptown</span><span class="pipe-tag">高端</span></div>
+        </div>
+      </div>
+      <div class="pipe-item">
+        <div class="pipe-year" style="color:var(--green)">2025</div>
+        <div class="pipe-dot" style="background:var(--green)"></div>
+        <div class="pipe-body">
+          <div class="pipe-name">7th Avenue 新路段開通</div>
+          <div class="pipe-desc">舊MC Home Depot地塊拆除後，7th Avenue新路段已連通至32nd Street，Uptown與High Street之間的動線更順暢，行人與車流可見度同步提升。</div>
+          <div class="pipe-tags"><span class="pipe-tag">交通改善</span><span class="pipe-tag">動線整合</span></div>
+        </div>
+      </div>
+      <div class="pipe-item">
+        <div class="pipe-year" style="color:var(--amber)">2026</div>
+        <div class="pipe-dot" style="background:var(--amber)"></div>
+        <div class="pipe-body">
+          <div class="pipe-name">BCDA BGC 新版總體計畫</div>
+          <div class="pipe-desc">BCDA攜手SGV&Co.更新BGC主發展計畫，目標2026年9月完成。重點解決交通壅塞、步行友善性與氣候韌性，將引導未來10年零售與商業用地分布。</div>
+          <div class="pipe-tags"><span class="pipe-tag">政策</span><span class="pipe-tag">長期影響</span></div>
+        </div>
+      </div>
+      <div class="pipe-item">
+        <div class="pipe-year" style="color:var(--amber)">2026</div>
+        <div class="pipe-dot" style="background:var(--amber)"></div>
+        <div class="pipe-body">
+          <div class="pipe-name">Park McKinley West C & D 完工</div>
+          <div class="pipe-desc">Megaworld在McKinley West的新住宅塔樓，緊鄰BGC南側。擴大BGC南端的住宅人口基礎，強化Market Market至Forbes Town走廊的消費需求。</div>
+          <div class="pipe-tags"><span class="pipe-tag">住宅</span><span class="pipe-tag">McKinley West</span></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="font-family:var(--font-m);font-size:10px;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px">中長期項目</div>
+      <div class="pipe-item">
+        <div class="pipe-year" style="color:var(--blue)">2029</div>
+        <div class="pipe-dot" style="background:var(--blue)"></div>
+        <div class="pipe-body">
+          <div class="pipe-name">Metro Manila Subway 通車</div>
+          <div class="pipe-desc">33公里地鐵線設有BGC Station及Kalayaan Avenue Station，直達NAIA機場。預計大幅提升BGC的可及性，吸引更多外縣市通勤族與觀光客湧入，擴大潛在消費人口。</div>
+          <div class="pipe-tags"><span class="pipe-tag">重大交通</span><span class="pipe-tag">人流倍增</span><span class="pipe-tag">高影響力</span></div>
+        </div>
+      </div>
+      <div class="pipe-item">
+        <div class="pipe-year" style="color:var(--purple)">2031</div>
+        <div class="pipe-dot" style="background:var(--purple)"></div>
+        <div class="pipe-body">
+          <div class="pipe-name">Uptown Modern 完工</div>
+          <div class="pipe-desc">Megaworld Uptown Bonifacio最新住宅塔樓，進一步擴大Uptown商圈的住宅基礎。對Uptown Parade 24hr門市的深夜人流將帶來長期支撐。</div>
+          <div class="pipe-tags"><span class="pipe-tag">住宅</span><span class="pipe-tag">Uptown</span><span class="pipe-tag">長期</span></div>
+        </div>
+      </div>
+      <div class="pipe-item">
+        <div class="pipe-year" style="color:var(--teal)">持續</div>
+        <div class="pipe-dot" style="background:var(--teal)"></div>
+        <div class="pipe-body">
+          <div class="pipe-name">JPMorgan Chase 持續擴編</div>
+          <div class="pipe-desc">JPMorgan Chase在Uptown BGC的辦公面積與員工數持續大幅增加，已成為BGC最重要的單一企業人流貢獻者，直接支撐Uptown商圈的平日消費基礎。</div>
+          <div class="pipe-tags"><span class="pipe-tag">企業擴張</span><span class="pipe-tag">白領人流</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CHAGEE ═══ -->
+<div class="sec" id="chagee">
+  <div class="sec-title"><span class="sec-icon">🍵</span>Chagee BGC 門市佈局 × 大茗茶飲競爭力分析</div>
+
+  <!-- BGC Chagee store map visual -->
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:22px 24px;margin-bottom:16px;">
+    <div style="font-family:var(--font-m);font-size:10px;letter-spacing:.14em;color:var(--text3);text-transform:uppercase;margin-bottom:16px">Chagee 在 BGC 廣域的 3 個據點（2026年現況）</div>
+
+    <!-- Store 1 -->
+    <div style="display:flex;gap:16px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--border);">
+      <div style="font-family:var(--font-d);font-size:28px;color:var(--coral);min-width:36px;line-height:1">01</div>
+      <div style="flex:1">
+        <div style="font-size:14px;color:var(--text);font-weight:500;margin-bottom:4px">Serendra Piazza, BGC</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.65;margin-bottom:6px">位於 BGC 核心住宅商圈 Serendra，鄰近 Bonifacio High Street 南端。服務高端住宅客群與步行街外溢人流。<strong style="color:var(--amber)">附近無星巴克 Reserve 據點</strong>，茶飲需求尚未被覆蓋。</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span style="font-family:var(--font-m);font-size:10px;padding:2px 8px;border-radius:3px;background:rgba(248,113,113,.1);color:var(--coral)">BGC核心</span>
+          <span style="font-family:var(--font-m);font-size:10px;padding:2px 8px;border-radius:3px;background:var(--card2);color:var(--text3)">住宅客群</span>
+          <span style="font-family:var(--font-m);font-size:10px;padding:2px 8px;border-radius:3px;background:var(--card2);color:var(--text3)">步行街外溢</span>
+        </div>
+      </div>
+      <div style="text-align:right;min-width:80px">
+        <div style="font-family:var(--font-m);font-size:10px;color:var(--text3);margin-bottom:4px">與大茗距離</div>
+        <div style="font-size:13px;color:var(--green)">✓ 可共存</div>
+      </div>
+    </div>
+
+    <!-- Store 2 -->
+    <div style="display:flex;gap:16px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--border);">
+      <div style="font-family:var(--font-d);font-size:28px;color:var(--coral);min-width:36px;line-height:1">02</div>
+      <div style="flex:1">
+        <div style="font-size:14px;color:var(--text);font-weight:500;margin-bottom:4px">Park Triangle North, BGC</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.65;margin-bottom:6px">位於 32nd St & 11th Ave 的 Park Triangle 新開發商圈。附近有 Starbucks Park Triangle 星巴克。<strong style="color:var(--green)">茶飲 vs 咖啡，業態不同不衝突</strong>——反而驗證此區飲料消費需求強勁，是大茗入駐的正向信號。</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span style="font-family:var(--font-m);font-size:10px;padding:2px 8px;border-radius:3px;background:rgba(248,113,113,.1);color:var(--coral)">BGC核心</span>
+          <span style="font-family:var(--font-m);font-size:10px;padding:2px 8px;border-radius:3px;background:rgba(74,222,128,.1);color:var(--green)">星巴克旁 ✓ 不衝突</span>
+          <span style="font-family:var(--font-m);font-size:10px;padding:2px 8px;border-radius:3px;background:var(--card2);color:var(--text3)">新興成長區</span>
+        </div>
+      </div>
+      <div style="text-align:right;min-width:80px">
+        <div style="font-family:var(--font-m);font-size:10px;color:var(--text3);margin-bottom:4px">與大茗距離</div>
+        <div style="font-size:13px;color:var(--green)">✓ 可共存</div>
+      </div>
+    </div>
+
+    <!-- Store 3 -->
+    <div style="display:flex;gap:16px;align-items:flex-start;padding:14px 0;">
+      <div style="font-family:var(--font-d);font-size:28px;color:var(--coral);min-width:36px;line-height:1">03</div>
+      <div style="flex:1">
+        <div style="font-size:14px;color:var(--text);font-weight:500;margin-bottom:4px">Venice Grand Canal Mall, McKinley Hill</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.65;margin-bottom:6px">McKinley Hill 是緊鄰 BGC 的 Megaworld 獨立 township，一般泛稱為「BGC 大範圍」。Venice Mall 是 Chagee 菲律賓首批 3 店之一，義式商圈客群與 BGC 白領有所不同。<strong style="color:var(--amber)">與 BGC 核心步行距離約 20–30 分鐘</strong>，不直接競爭 High Street / Uptown 人流。</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span style="font-family:var(--font-m);font-size:10px;padding:2px 8px;border-radius:3px;background:rgba(245,158,11,.1);color:var(--amber)">McKinley Hill</span>
+          <span style="font-family:var(--font-m);font-size:10px;padding:2px 8px;border-radius:3px;background:var(--card2);color:var(--text3)">BGC廣域</span>
+          <span style="font-family:var(--font-m);font-size:10px;padding:2px 8px;border-radius:3px;background:rgba(74,222,128,.1);color:var(--green)">核心區不重疊 ✓</span>
+        </div>
+      </div>
+      <div style="text-align:right;min-width:80px">
+        <div style="font-family:var(--font-m);font-size:10px;color:var(--text3);margin-bottom:4px">核心區影響</div>
+        <div style="font-size:13px;color:var(--green)">✓ 不重疊</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Key insight: Starbucks + Chagee = validation -->
+  <div style="background:linear-gradient(135deg,rgba(74,222,128,0.06),rgba(96,165,250,0.04));border:1px solid rgba(74,222,128,0.2);border-radius:10px;padding:20px 24px;margin-bottom:16px;">
+    <div style="font-family:var(--font-m);font-size:10px;letter-spacing:.14em;color:var(--green);text-transform:uppercase;margin-bottom:10px">核心選址邏輯</div>
+    <div style="font-family:var(--font-d);font-size:20px;color:var(--text);margin-bottom:10px;line-height:1.3">星巴克旁 + Chagee旁 = 飲料需求已驗證的<em style="font-style:italic;color:var(--green)">黃金三角地帶</em></div>
+    <div style="font-size:13px;color:var(--text2);line-height:1.75">星巴克是咖啡品牌，Chagee是茶飲品牌，大茗茶飲是<strong style="color:var(--text)">高質感茶飲</strong>——三者客群高度重疊但產品不直接競爭。當一條街上同時有星巴克和Chagee，代表這個位置的飲料消費力已被兩大國際品牌驗證。大茗選在這樣的地點旁邊，等於用別人的品牌佈局替自己做了市場調查。</div>
+  </div>
+
+  <!-- Gap analysis -->
+  <div style="font-family:var(--font-m);font-size:10px;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px">BGC 各商圈 Chagee 覆蓋空白分析</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">
+    <div class="adv-card" style="border-color:var(--coral)">
+      <div class="adv-title" style="color:var(--coral)">🔴 Chagee 已進入</div>
+      <div class="adv-body"><strong style="color:var(--text)">Park Triangle / Serendra 帶</strong>已有Chagee佈局。大茗若選此區需以差異化應對，強調不同的品牌故事或更長的營業時間優勢。</div>
+    </div>
+    <div class="adv-card" style="border-color:var(--green)">
+      <div class="adv-title" style="color:var(--green)">🟢 Chagee 空白 — 大茗優先</div>
+      <div class="adv-body"><strong style="color:var(--text)">High Street 步行街核心 / Uptown Parade 帶</strong>目前無Chagee。這兩個BGC人流最高的商圈是大茗的黃金卡位機會，先進者享有品牌認知先機。</div>
+    </div>
+    <div class="adv-card" style="border-color:var(--amber)">
+      <div class="adv-title" style="color:var(--amber)">🟡 觀察中</div>
+      <div class="adv-body"><strong style="color:var(--text)">32nd St / Forbes Town / Shangri-La 帶</strong>尚未有Chagee，但屬高端封閉型商圈。大茗若進入，可在Chagee入場前建立高端茶飲心智佔有率。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ BGC BRAND COUNT ═══ -->
+<div class="sec" id="brand-count">
+  <div class="sec-title"><span class="sec-icon">📊</span>BGC 飲料品牌數量對比 — 茶飲嚴重稀缺</div>
+
+  <!-- Bar chart visual -->
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 28px;margin-bottom:16px;">
+
+    <div style="display:grid;grid-template-columns:120px 1fr auto;gap:12px;align-items:center;margin-bottom:20px;">
+      <div style="font-size:13px;color:var(--text2)">星巴克 ☕</div>
+      <div style="background:rgba(255,255,255,0.05);border-radius:4px;height:36px;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:0;left:0;height:100%;width:100%;background:linear-gradient(90deg,#1E6B45,#2D7A4A);border-radius:4px;display:flex;align-items:center;padding-left:12px;">
+          <span style="font-family:var(--font-m);font-size:11px;color:#fff;letter-spacing:.04em">25 門市 — BGC 各角落全面覆蓋</span>
+        </div>
+      </div>
+      <div style="font-family:var(--font-d);font-size:32px;color:#4ADE80;min-width:40px;text-align:right">25</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:120px 1fr auto;gap:12px;align-items:center;margin-bottom:20px;">
+      <div style="font-size:13px;color:var(--text2)">Chagee 🍵</div>
+      <div style="background:rgba(255,255,255,0.05);border-radius:4px;height:36px;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:0;left:0;height:100%;width:12%;background:linear-gradient(90deg,#F87171,#E55);border-radius:4px;"></div>
+        <div style="position:absolute;top:0;left:0;height:100%;width:100%;display:flex;align-items:center;padding-left:12px;">
+          <span style="font-family:var(--font-m);font-size:11px;color:var(--text3);letter-spacing:.04em">Serendra · Park Triangle · Venice Mall</span>
+        </div>
+      </div>
+      <div style="font-family:var(--font-d);font-size:32px;color:#F87171;min-width:40px;text-align:right">3</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:120px 1fr auto;gap:12px;align-items:center;margin-bottom:8px;">
+      <div style="font-size:13px;color:var(--text2)">其他茶飲品牌</div>
+      <div style="background:rgba(255,255,255,0.05);border-radius:4px;height:36px;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:0;left:0;height:100%;width:6%;background:linear-gradient(90deg,#4D5E4D,#3A4A3A);border-radius:4px;"></div>
+        <div style="position:absolute;top:0;left:0;height:100%;width:100%;display:flex;align-items:center;padding-left:12px;">
+          <span style="font-family:var(--font-m);font-size:11px;color:var(--text3);letter-spacing:.04em">Tiger Sugar、Gong Cha 等 — 分散各商場</span>
+        </div>
+      </div>
+      <div style="font-family:var(--font-d);font-size:32px;color:var(--text3);min-width:40px;text-align:right">~5</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:120px 1fr auto;gap:12px;align-items:center;">
+      <div style="font-size:13px;font-weight:500;color:var(--green)">大茗茶飲 🌿</div>
+      <div style="background:rgba(74,222,128,0.06);border:1px dashed rgba(74,222,128,0.3);border-radius:4px;height:36px;display:flex;align-items:center;padding-left:12px;">
+        <span style="font-family:var(--font-m);font-size:11px;color:var(--green);letter-spacing:.04em">⚡ 目標：High Street 核心 + Uptown 空白地帶</span>
+      </div>
+      <div style="font-family:var(--font-d);font-size:32px;color:var(--green);min-width:40px;text-align:right">0→1</div>
+    </div>
+
+    <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);display:flex;gap:24px;flex-wrap:wrap;">
+      <div style="font-size:12px;color:var(--text3)">
+        <span style="color:var(--text2);font-weight:500">咖啡 : 茶飲</span> 比例
+        <span style="font-family:var(--font-d);font-size:20px;color:var(--coral);margin-left:8px">25 : 8</span>
+        <span style="font-size:11px;color:var(--text3);margin-left:4px">（含其他茶飲）</span>
+      </div>
+      <div style="font-size:12px;color:var(--text3)">
+        <span style="color:var(--text2);font-weight:500">High Street / Uptown 茶飲</span>
+        <span style="font-family:var(--font-d);font-size:20px;color:var(--coral);margin-left:8px">0</span>
+        <span style="font-size:11px;color:var(--text3);margin-left:4px">家精品茶飲</span>
+      </div>
+      <div style="font-size:12px;color:var(--text3)">
+        <span style="color:var(--text2);font-weight:500">Chagee BGC 覆蓋率</span>
+        <span style="font-family:var(--font-d);font-size:20px;color:var(--amber);margin-left:8px">12%</span>
+        <span style="font-size:11px;color:var(--text3);margin-left:4px">（vs 星巴克100%）</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Insight callout -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+    <div class="adv-card" style="border-color:var(--coral)">
+      <div class="adv-title" style="color:var(--coral)">☕ 星巴克為什麼是好鄰居</div>
+      <div class="adv-body">25家星巴克分布在BGC每個角落，代表這個城市的飲料消費習慣已被充分培養。每一個有星巴克的位置，都有「願意花₱150–₱250買一杯飲料」的成熟客群。大茗選在星巴克旁，是借助已驗證的人流錨點，而非正面競爭。</div>
+    </div>
+    <div class="adv-card" style="border-color:var(--green)">
+      <div class="adv-title" style="color:var(--green)">🍵 茶飲的結構性空缺</div>
+      <div class="adv-body">BGC有25家咖啡旗艦，卻只有3家精品茶飲（全在邊緣地帶）。High Street步行街與Uptown Parade這兩個人流最強的核心商圈，目前<strong style="color:var(--text)">沒有任何一家精品茶飲</strong>。這是供給缺口，不是需求問題。</div>
+    </div>
+    <div class="adv-card" style="border-color:var(--amber)">
+      <div class="adv-title" style="color:var(--amber)">🎯 大茗的市場切入邏輯</div>
+      <div class="adv-body">在咖啡文化已成熟的BGC，茶飲是下一個尚未被主流品牌佔領的飲料品類。Chagee已用3家店驗證了BGC的茶飲需求存在，大茗要做的是進入<strong style="color:var(--text)">Chagee還沒去的黃金核心地帶</strong>，趁先機建立品牌。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ RECOMMEND ═══ -->
+<div class="sec" id="recommend">
+  <div class="sec-title"><span class="sec-icon">🏆</span>Daming 金店面 — BGC 選址優先排序</div>
+
+  <div class="rec-zone">
+    <div class="rec-rank" style="color:var(--green)">01</div>
+    <div class="rec-body">
+      <div class="rec-name">Bonifacio High Street 步行街帶（B1 Building 外圍）</div>
+      <div class="rec-why">BGC人流最高、時數最長（週末近3AM）、戶外曝光最強。此區是「讓BGC白領第一次認識Daming」的最佳位置。在Chagee進入BGC之前，High Street步行街是最有效的品牌建立陣地。PSM₱3,000–₱3,800，成本高但ROI最確定。</div>
+      <div class="rec-tags">
+        <span class="rec-tag" style="background:rgba(74,222,128,.12);color:var(--green)">人流最高</span>
+        <span class="rec-tag" style="background:rgba(74,222,128,.12);color:var(--green)">近3AM營業</span>
+        <span class="rec-tag" style="background:rgba(74,222,128,.12);color:var(--green)">品牌曝光首選</span>
+        <span class="rec-tag" style="background:rgba(245,158,11,.1);color:var(--amber)">PSM較高</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="rec-zone">
+    <div class="rec-rank" style="color:var(--purple)">02</div>
+    <div class="rec-body">
+      <div class="rec-name">Uptown Parade 周邊（24hr 深夜熱點旁）</div>
+      <div class="rec-why">Uptown是BGC成長最快的商圈，JPMorgan等企業持續擴編帶入大量年輕白領。Uptown Parade 24hr深夜人流與Daming目標客群高度重疊。PSM相對High Street低10–20%，是性價比最高的成長型卡位。Chagee進BGC時，Uptown很可能是首選位置，需提前佔據。</div>
+      <div class="rec-tags">
+        <span class="rec-tag" style="background:rgba(167,139,250,.12);color:var(--purple)">年輕白領密集</span>
+        <span class="rec-tag" style="background:rgba(167,139,250,.12);color:var(--purple)">成長最快商圈</span>
+        <span class="rec-tag" style="background:rgba(167,139,250,.12);color:var(--purple)">24hr深夜人流</span>
+        <span class="rec-tag" style="background:rgba(74,222,128,.1);color:var(--green)">相對合理租金</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="rec-zone">
+    <div class="rec-rank" style="color:var(--amber)">03</div>
+    <div class="rec-body">
+      <div class="rec-name">32nd St & 7th Ave — Drive-Thru 周邊</div>
+      <div class="rec-why">BGC最強車流外帶需求集中地，Drive-Thru 24hr全年無休是最好的流量佐證。7th Avenue新路段開通進一步提升此區動線。適合Daming若走「快取外帶」業態模型。PSM₱2,200–₱3,000，中高段位，但外帶效率可彌補停留型面積需求。</div>
+      <div class="rec-tags">
+        <span class="rec-tag" style="background:rgba(245,158,11,.12);color:var(--amber)">車流外帶</span>
+        <span class="rec-tag" style="background:rgba(245,158,11,.12);color:var(--amber)">24hr流量佐證</span>
+        <span class="rec-tag" style="background:rgba(245,158,11,.12);color:var(--amber)">動線改善中</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="rec-zone">
+    <div class="rec-rank" style="color:var(--blue)">04</div>
+    <div class="rec-body">
+      <div class="rec-name">Park Triangle（成長潛力佈局）</div>
+      <div class="rec-why">Ayala Land ₱160億投資的新興混合開發區，目前租金仍在₱1,500–₱2,200低位，但周邊辦公塔樓與住宅持續完工。這是「用最低租金卡住未來3–5年增值空間」的機會型選址。適合作為第二或第三據點的成長型佈局，而非首店旗艦。</div>
+      <div class="rec-tags">
+        <span class="rec-tag" style="background:rgba(96,165,250,.12);color:var(--blue)">最高成長潛力</span>
+        <span class="rec-tag" style="background:rgba(96,165,250,.12);color:var(--blue)">租金低位卡位</span>
+        <span class="rec-tag" style="background:rgba(96,165,250,.12);color:var(--blue)">Ayala Land加持</span>
+        <span class="rec-tag" style="background:rgba(241,113,113,.08);color:var(--coral)">現在客流較少</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-brand">Daming <em>金店面</em> × BGC</div>
+  <div class="foot-note">
+    本報告由AI輔助生成，數據來源包含Yelp、nearbyph、Lamudi、KMC Savills、Colliers、官方公告及推估<br>
+    投資決策請結合實地勘查與最新租金行情 · 僅供參考 · Q1 2026
+  </div>
+</footer>
+
+</div><!-- /wrap -->
+
+<script>
+const CC={reserve:'#4ADE80',traffic:'#A78BFA',mall:'#F59E0B',office:'#60A5FA'};
+const CL={reserve:'典藏',traffic:'樞紐',mall:'商場',office:'商辦'};
+
+const stores=[
+  {id:1,cat:'reserve',name:'Reserve — Rizal Dr & Bonifacio Ave',open_wd:'7AM',close_wd:'11PM',hrs_wd:16,open_we:'7AM',close_we:'11PM',hrs_we:16,src:'推估（Reserve旗艦型）',score:{foot:4,corp:2,growth:3,hrs:3},insight:'Reserve旗艦，高端定位。平日到深夜都有客流，週末延伸性強。對Daming而言是觀察精品消費時間分布的最佳樣本。'},
+  {id:2,cat:'reserve',name:'Reserve — Central Square (High Street Central)',open_wd:'11AM',close_wd:'10PM',hrs_wd:11,open_we:'11AM',close_we:'11PM',hrs_we:12,src:'Yelp實測（Mon–Thu 11AM–10PM，Fri–Sat 至11PM）',score:{foot:5,corp:3,growth:4,hrs:2},insight:'商場規定11點才開，但高端客群品質極高。週末Fri–Sat延長至11PM，是精品客群最集中的時段。'},
+  {id:3,cat:'reserve',name:'Reserve — 26th St & 9th Ave',open_wd:'7AM',close_wd:'10PM',hrs_wd:15,open_we:'7AM',close_we:'10PM',hrs_we:15,src:'推估（商辦過渡帶型）',score:{foot:3,corp:4,growth:3,hrs:3},insight:'平日7AM早開，服務上班族通勤。時數合理，但週末落差大，目標客群明確是工作日型。'},
+  {id:4,cat:'reserve',name:'Reserve — Forbes Town Center (Forbestown Rd)',open_wd:'10AM',close_wd:'10PM',hrs_wd:12,open_we:'10AM',close_we:'11PM',hrs_we:13,src:'推估（高端商圈型）',score:{foot:4,corp:2,growth:5,hrs:2},insight:'Forbes Town最貴地段，消費力頂尖。週末延至11PM，高消費力客群在場的每小時價值極高，彌補時數劣勢。'},
+  {id:5,cat:'traffic',name:'32nd St & 7th Ave — Drive-Thru ★',open_wd:'24hr',close_wd:'24hr',hrs_wd:24,open_we:'24hr',close_we:'24hr',hrs_we:24,src:'官方確認（24hr全年無休）',score:{foot:3,corp:3,growth:5,hrs:5},insight:'24小時全年無休，BGC唯一得來速。深夜3AM仍有車隊排隊。每天24小時的曝光等同最貴戶外廣告位。'},
+  {id:6,cat:'traffic',name:'Park West Residences — 7th Ave & 36th St',open_wd:'24hr',close_wd:'24hr',hrs_wd:24,open_we:'24hr',close_we:'24hr',hrs_we:24,src:'官方確認（24hr）',score:{foot:3,corp:2,growth:4,hrs:5},insight:'住宅底商24小時，固定回頭客比例高。深夜主要服務外送騎手與輪班族，驗證社區型消費模型的好地點。'},
+  {id:7,cat:'traffic',name:'Uptown Parade ★',open_wd:'24hr',close_wd:'24hr',hrs_wd:24,open_we:'24hr',close_we:'24hr',hrs_we:24,src:'官方確認（24hr深夜熱點）',score:{foot:5,corp:2,growth:4,hrs:5},insight:'BGC最著名深夜聚集地。露天廣場設計讓夜間人流可見度極高。週末凌晨仍有大量年輕客群。'},
+  {id:8,cat:'traffic',name:'Uptown Mall（室內）',open_wd:'10AM',close_wd:'10PM',hrs_wd:12,open_we:'10AM',close_we:'11PM',hrs_we:13,src:'商場時間（Sun–Thu 10–10，Fri–Sat 至11PM）',score:{foot:5,corp:3,growth:4,hrs:2},insight:'注意：與Uptown Parade戶外店不同！商場店受限只有12小時，但人流密集仍是高曝光位置。'},
+  {id:9,cat:'traffic',name:'Crescent Park Residences（Burgos Circle）',open_wd:'7AM',close_wd:'11PM',hrs_wd:16,open_we:'7AM',close_we:'12AM',hrs_we:17,src:'推估（圓環地標型）',score:{foot:3,corp:2,growth:3,hrs:3},insight:'Burgos Circle假日人流集中，週末延至午夜。圓環地標可見度高。'},
+  {id:10,cat:'traffic',name:'Bonifacio Stop Over',open_wd:'6AM',close_wd:'11PM',hrs_wd:17,open_we:'6AM',close_we:'11PM',hrs_we:17,src:'推估（交通過境型）',score:{foot:4,corp:2,growth:3,hrs:3},insight:'早上6AM開門針對通勤族早餐外帶。每日17小時覆蓋通勤早晨到深夜，時數性價比高。'},
+  {id:11,cat:'mall',name:'High Street — B1 Building ★',open_wd:'7AM',close_wd:'12:30AM',hrs_wd:17.5,open_we:'7AM',close_we:'3AM',hrs_we:20,src:'nearbyph實測（Mon–Thu 7AM–12:30AM，Fri–Sat 至3AM）',score:{foot:5,corp:3,growth:4,hrs:5},insight:'BGC時數最長的非24hr門市！週五六開到凌晨3AM等同準24小時。步行街戶外位置加超長時數，全BGC曝光價值最高。'},
+  {id:12,cat:'mall',name:'High Street — Fully Booked 書店內',open_wd:'10AM',close_wd:'9PM',hrs_wd:11,open_we:'10AM',close_we:'9PM',hrs_we:11,src:'推估（書店內型）',score:{foot:4,corp:2,growth:4,hrs:2},insight:'書店時間決定開閉，11小時最短之一。但停留客群質感極高，平均消費時間長，客單價相對高。'},
+  {id:13,cat:'mall',name:'Market Market',open_wd:'10AM',close_wd:'10PM',hrs_wd:12,open_we:'10AM',close_we:'10PM',hrs_we:12,src:'商場時間（每天10AM–10PM）',score:{foot:5,corp:2,growth:3,hrs:2},insight:'標準商場12小時，家庭與外縣市訪客為主。因整體客流基數大，絕對交易量仍高。'},
+  {id:14,cat:'mall',name:'Park Triangle',open_wd:'10AM',close_wd:'10PM',hrs_wd:12,open_we:'10AM',close_we:'10PM',hrs_we:12,src:'推估（新開商場型）',score:{foot:3,corp:3,growth:5,hrs:2},insight:'新商場，區域仍在發展中。現在進場等於用最低租金卡住未來3-5年增值紅利。'},
+  {id:15,cat:'mall',name:'Shangri-La The Fort — 30th & 3rd Ave',open_wd:'7AM',close_wd:'12AM',hrs_wd:17,open_we:'7AM',close_we:'12AM',hrs_we:17,src:'舊資料推估（曾接近24hr）',score:{foot:3,corp:3,growth:4,hrs:4},insight:'毗鄰Shangri-La五星飯店，外籍主管密集。推估至午夜，每日17小時，是國際感最強的深夜消費據點。'},
+  {id:16,cat:'mall',name:'West Gallery Place BGC',open_wd:'9AM',close_wd:'10PM',hrs_wd:13,open_we:'9AM',close_we:'10PM',hrs_we:13,src:'推估（西區生活圈型）',score:{foot:3,corp:3,growth:3,hrs:2},insight:'服務BGC西側住辦混合區，周邊競爭少。適合觀察西區尚未被充分服務的消費缺口。'},
+  {id:17,cat:'mall',name:'SM Aura — 商場一樓',open_wd:'10AM',close_wd:'10PM',hrs_wd:12,open_we:'10AM',close_we:'10PM',hrs_we:12,src:'商場時間（每天10AM–10PM）',score:{foot:5,corp:3,growth:3,hrs:2},insight:'SM Aura一樓，全BGC日均人流最高的商場之一。12小時但基數大，穩定出餐量是最大優勢。'},
+  {id:18,cat:'office',name:'Four Neo（One Neo Center）',open_wd:'7AM',close_wd:'9PM',hrs_wd:14,open_we:'9AM',close_we:'6PM',hrs_we:9,src:'推估（甲辦型，週末大幅縮短）',score:{foot:2,corp:5,growth:3,hrs:2},insight:'典型商辦型：平日14小時但週末縮至9小時。平日早晨7–9AM是最強外帶衝峰。'},
+  {id:19,cat:'office',name:'BGC Corporate Center',open_wd:'7AM',close_wd:'9PM',hrs_wd:14,open_we:'9AM',close_we:'6PM',hrs_we:9,src:'推估（甲辦型）',score:{foot:2,corp:5,growth:3,hrs:2},insight:'BGC最密集的商辦核心，周邊多棟甲辦加乘人流。平日早晨7–10AM外帶需求最集中。'},
+  {id:20,cat:'office',name:'AT Yuchengco Centre — 25th & 26th St',open_wd:'7AM',close_wd:'8PM',hrs_wd:13,open_we:'—',close_we:'—',hrs_we:0,src:'推估（財閥大樓型，週末不開）',score:{foot:2,corp:5,growth:3,hrs:1},insight:'⚠ 週末很可能不營業！一週只有5天×13h=65h，是BGC時數最低的商辦型。周邊週末人流幾近於零。'},
+  {id:21,cat:'office',name:'RCBC Building — 25th Street',open_wd:'7AM',close_wd:'8PM',hrs_wd:13,open_we:'—',close_we:'—',hrs_we:0,src:'推估（銀行大樓型，週末不開）',score:{foot:2,corp:5,growth:3,hrs:1},insight:'⚠ 銀行大樓週末不開。金融業白領是主要客群，週末流量接近零。'},
+  {id:22,cat:'office',name:'Sunlife Office Building',open_wd:'7AM',close_wd:'8PM',hrs_wd:13,open_we:'9AM',close_we:'5PM',hrs_we:8,src:'推估（保險公司型）',score:{foot:2,corp:5,growth:3,hrs:2},insight:'保險業有業務員週末出勤。禮品採購需求高，週三至五下午最活躍。'},
+  {id:23,cat:'office',name:'Philplan Corporate Center — 39th St',open_wd:'7AM',close_wd:'7PM',hrs_wd:12,open_we:'—',close_we:'—',hrs_we:0,src:'推估（南BGC邊緣型）',score:{foot:2,corp:4,growth:4,hrs:1},insight:'位置偏遠加週末不開，一週有效時數最少。但土地增值快，是觀察BGC南側擴張的前哨站。'},
+  {id:24,cat:'office',name:"St. Luke's 聖路加醫療中心 ★",open_wd:'6AM',close_wd:'9PM',hrs_wd:15,open_we:'6AM',close_we:'9PM',hrs_we:15,src:"St. Luke's院內資料（6AM開門）",score:{foot:4,corp:3,growth:3,hrs:3},insight:'醫院不分平假日，6AM早開！家屬等候、醫護補給三重需求，是商辦型中最穩定且最多樣的消費場景。'},
+  {id:25,cat:'office',name:'Shell加油站 — 32nd Street',open_wd:'6AM',close_wd:'12AM',hrs_wd:18,open_we:'6AM',close_we:'12AM',hrs_we:18,src:'推估（加油站附屬型）',score:{foot:3,corp:2,growth:4,hrs:4},insight:'加油站附屬，早6AM到凌晨12AM共18小時，非24hr中時數最長之一。與Drive-Thru形成32nd St雙外帶據點。'},
+];
+
+function avgHrs(s){if(s.hrs_wd===24)return 24;if(s.hrs_we===0)return(s.hrs_wd*5)/7;return(s.hrs_wd*5+s.hrs_we*2)/7;}
+function hrsCol(h){if(h>=24)return'#4ADE80';if(h>=17)return'#34D399';if(h>=14)return'#A78BFA';if(h>=12)return'#F59E0B';return'#60A5FA';}
+function spClass(v){return['','sp1','sp2','sp3','sp4','sp5'][Math.min(v,5)];}
+function total(s){return s.score.foot+s.score.corp+s.score.growth+s.score.hrs;}
+
+let aF='all',sK=null,sD=-1,xId=null;
+
+function filterCat(cat,btn){
+  aF=cat;xId=null;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.className='filter-btn');
+  const map={all:'fa',reserve:'fr',traffic:'ft',mall:'fm',office:'fo'};
+  btn.className='filter-btn '+map[cat];
+  renderTable();
+}
+function sortTable(k){
+  if(sK===k)sD*=-1;else{sK=k;sD=-1;}
+  document.querySelectorAll('.sort-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('s-'+k).classList.add('active');
+  xId=null;renderTable();
+}
+function renderTable(){
+  let data=aF==='all'?[...stores]:stores.filter(s=>s.cat===aF);
+  if(sK)data.sort((a,b)=>{
+    let av,bv;
+    if(sK==='total'){av=total(a);bv=total(b);}
+    else if(sK==='hrs'){av=avgHrs(a);bv=avgHrs(b);}
+    else if(sK==='foot'){av=a.score.foot;bv=b.score.foot;}
+    else{av=a.score.growth;bv=b.score.growth;}
+    return(bv-av)*sD;
+  });
+  const tb=document.getElementById('tbody');
+  let html='';
+  data.forEach(s=>{
+    const avg=avgHrs(s),pct=Math.min(avg/24*100,100).toFixed(1),col=hrsCol(avg),is24=s.hrs_wd===24,noWe=s.hrs_we===0,ts=total(s),isX=xId===s.id;
+    const wdH=is24?`<span class="tb tb24">24小時</span>`:`<span class="tb">${s.open_wd}–${s.close_wd}</span>`;
+    const weH=is24?`<span class="tb tb24">24小時</span>`:noWe?`<span class="tb tbx">⚠ 不開</span>`:`<span class="tb">${s.open_we}–${s.close_we}</span>`;
+    const hbH=`<div class="hb"><div class="hbg"><div class="hbf" style="width:${pct}%;background:${col}"></div></div><span class="hn" style="color:${col}">${is24?'∞ 24hr':avg.toFixed(1)+'h'}</span></div>`;
+    const ts_col=ts>=16?'#4ADE80':ts>=13?'#A78BFA':ts>=10?'#F59E0B':'#60A5FA';
+    html+=`<tr onclick="toggleX(${s.id})" ${isX?'class="expanded"':''}>
+      <td><span class="cat-dot" style="background:${CC[s.cat]}"></span>${s.name}</td>
+      <td class="hd"><span class="cat-lbl" style="background:${CC[s.cat]}18;color:${CC[s.cat]}">${CL[s.cat]}</span></td>
+      <td>${wdH}</td><td>${weH}</td><td>${hbH}</td>
+      <td class="sc"><span class="sp ${spClass(s.score.foot)}">${s.score.foot}</span></td>
+      <td class="sc hd"><span class="sp ${spClass(s.score.corp)}">${s.score.corp}</span></td>
+      <td class="sc"><span class="sp ${spClass(s.score.growth)}">${s.score.growth}</span></td>
+      <td class="sc"><span class="sp ${spClass(s.score.hrs)}">${s.score.hrs}</span></td>
+      <td class="sc"><span class="ts-big" style="color:${ts_col}">${ts}</span></td>
+    </tr>
+    <tr class="xrow"><td colspan="10">
+      <div class="xi ${isX?'open':''}" id="x-${s.id}">
+        <div class="xs"><div class="xh">營業時間</div>
+          <table class="tt">
+            <tr><td>平日</td><td class="${is24?'g':''}">${is24?'24小時':s.open_wd+' – '+s.close_wd+' ('+s.hrs_wd+'h)'}</td></tr>
+            <tr><td>週末</td><td class="${is24?'g':noWe?'r':''}">${is24?'24小時':noWe?'⚠ 可能不開':s.open_we+' – '+s.close_we+' ('+s.hrs_we+'h)'}</td></tr>
+            <tr><td>加權均</td><td style="color:var(--text)">${avg.toFixed(1)} h/天</td></tr>
+          </table>
+          <div class="xn">來源：${s.src}</div>
+        </div>
+        <div class="xs"><div class="xh">四維度評分</div>
+          ${[['人流熱度',s.score.foot],['商辦聚集',s.score.corp],['成長潛力',s.score.growth],['時數優勢',s.score.hrs]].map(([l,v])=>`<div class="sbrw"><span class="sbl">${l}</span><div class="sbb"><div class="sbf" style="width:${v*20}%;background:${CC[s.cat]}"></div></div><span class="sbv">${v}/5</span></div>`).join('')}
+          <div style="margin-top:10px;font-family:var(--font-m);font-size:11px;color:var(--text3)">總分 <span style="font-size:18px;color:${ts_col};font-family:var(--font-d)">${ts}</span>/20</div>
+        </div>
+        <div class="xs"><div class="xh">Daming 選址洞察</div><div class="xt">${s.insight}</div></div>
+      </div>
+    </td></tr>`;
+  });
+  tb.innerHTML=html;
+}
+function toggleX(id){xId=xId===id?null:id;renderTable();setTimeout(()=>{const el=document.getElementById('x-'+id);if(el&&xId===id)el.closest('tr').previousElementSibling.scrollIntoView({behavior:'smooth',block:'nearest'});},50);}
+
+function scrollTo(hash){
+  const el=document.querySelector(hash);
+  if(el)el.scrollIntoView({behavior:'smooth'});
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+}
+
+renderTable();
+</script>
+</body>
+</html>
